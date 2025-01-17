@@ -1,0 +1,1 @@
+Initial environment setup for a routed network using pfSense, Windows Server 2019 and Windows 10 to create a realistic server environment.
