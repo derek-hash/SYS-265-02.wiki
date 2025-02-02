@@ -43,7 +43,7 @@ DNS Configuration: Ensuring that the /etc/resolv.conf file contains the correct 
 SNMP Configuration: SNMP is a powerful tool for monitoring network devices, but it comes with security risks. Using SNMP v2c exposes clear-text community strings, which can be intercepted. SNMPv3 should be used for encryption and authentication.
 Network Monitoring with tcpdump: Using tcpdump to capture and analyze SNMP traffic gave me valuable insight into how SNMP works and why it is vulnerable to packet sniffing attacks.
 
-<u>Links</u>
-https://www.ibm.com/docs/bg/aix/7.2?topic=t-tcpdump-command
-https://datatracker.ietf.org/doc/html/rfc1157
-https://www.google.com/search?q=SNMP+Version+3+Security+Features&rlz=1C1OPNX_enUS1145US1145&oq=SNMP+Version+3+Security+Features&gs_lcrp=EgZjaHJvbWUyBggAEEUYOTIHCAEQIRigATIHCAIQIRigATIHCAMQIRigATIHCAQQIRigATIHCAUQIRigATIHCAYQIRirAtIBCDEwODdqMGo3qAIAsAIA&sourceid=chrome&ie=UTF-8
+<u>Links: </u>
+1. https://www.ibm.com/docs/bg/aix/7.2?topic=t-tcpdump-command
+2. https://datatracker.ietf.org/doc/html/rfc1157
+3. https://www.google.com/search?q=SNMP+Version+3+Security+Features&rlz=1C1OPNX_enUS1145US1145&oq=SNMP+Version+3+Security+Features&gs_lcrp=EgZjaHJvbWUyBggAEEUYOTIHCAEQIRigATIHCAIQIRigATIHCAMQIRigATIHCAQQIRigATIHCAUQIRigATIHCAYQIRirAtIBCDEwODdqMGo3qAIAsAIA&sourceid=chrome&ie=UTF-8
