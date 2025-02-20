@@ -1,10 +1,10 @@
-    In this lab, I focused on securing SSH access to a remote server (docker01) by configuring passwordless login using SSH key pairs. This was part of a broader goal to enhance the security of the system by eliminating the need for password-based login, which is vulnerable to brute-force attacks. I also used Git for version control to track changes made to my SSH hardening script (secure-ssh.sh). This journal documents the process of creating an SSH key pair, configuring SSH login, using Git for version control, and troubleshooting common issues encountered during the setup.
+In this lab, I focused on securing SSH access to a remote server (docker01) by configuring passwordless login using SSH key pairs. This was part of a broader goal to enhance the security of the system by eliminating the need for password-based login, which is vulnerable to brute-force attacks. I also used Git for version control to track changes made to my SSH hardening script (secure-ssh.sh). This journal documents the process of creating an SSH key pair, configuring SSH login, using Git for version control, and troubleshooting common issues encountered during the setup.
 
 #Git Usage
 
 Cloning the Repository
 
-    To begin, I cloned my GitHub repository to the local machine where I was performing the SSH hardening. The repository was organized to include scripts for different security tasks, and I needed to add my SSH hardening script to it.
+To begin, I cloned my GitHub repository to the local machine where I was performing the SSH hardening. The repository was organized to include scripts for different security tasks, and I needed to add my SSH hardening script to it.
 
 git clone https://github.com/username/SYS-265-02.git
 cd SYS-265-02
@@ -72,7 +72,7 @@ ssh champuser@docker01
 
 The passwordless login was successful, and I could securely access the remote server without being prompted for a password.
 
-Troubleshooting
+# Troubleshooting
 
 ### Issue 1: Public Key Not Found
 
