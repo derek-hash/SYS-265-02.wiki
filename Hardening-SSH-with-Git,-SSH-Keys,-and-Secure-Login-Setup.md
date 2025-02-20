@@ -6,8 +6,8 @@ Cloning the Repository
 
 To begin, I cloned my GitHub repository to the local machine where I was performing the SSH hardening. The repository was organized to include scripts for different security tasks, and I needed to add my SSH hardening script to it.
 
-git clone https://github.com/username/SYS-265-02.git
-cd SYS-265-02
+    git clone https://github.com/username/SYS-265-02.git
+    cd SYS-265-02
 
 ### Making Changes
 
@@ -19,9 +19,9 @@ I also removed any direct password-based login configurations and ensured that o
 
 After creating and testing the script locally, I added it to the Git repository:
 
-git add secure-ssh.sh
-git commit -m "Add secure-ssh.sh script for setting up passwordless SSH login"
-git push
+    git add secure-ssh.sh
+    git commit -m "Add secure-ssh.sh script for setting up passwordless SSH login"
+    git push
 
 This pushed my updates to the GitHub repository, where the script can be accessed for future use or revision.
 
@@ -29,7 +29,7 @@ This pushed my updates to the GitHub repository, where the script can be accesse
 
 While pushing the changes, I encountered a merge conflict because there were new changes in the remote repository that I had not yet pulled to my local machine. I resolved this by first pulling the latest changes:
 
-git pull
+    git pull
 
 I reviewed the conflict, merged the changes, and then pushed the resolved version.
 
@@ -39,7 +39,7 @@ SSH Key Setup
 
 I created an RSA key pair on my local machine using the ssh-keygen command. The key pair is used for authenticating SSH connections without a password. I ran the following command:
 
-ssh-keygen -t rsa -b 4096 -f ~/.ssh/id_rsa
+    ssh-keygen -t rsa -b 4096 -f ~/.ssh/id_rsa
 
 I did not set a passphrase, as the goal was to create a key that could be used for automation and passwordless login.
 
@@ -47,28 +47,28 @@ I did not set a passphrase, as the goal was to create a key that could be used f
 
 Once the RSA key pair was generated, I needed to copy the public key to the remote server (docker01) so that the server would accept SSH connections from my local machine. I used scp to copy the public key to the server:
 
-scp ~/.ssh/id_rsa.pub root@docker01:/root/web01_rsa.pub
+    scp ~/.ssh/id_rsa.pub root@docker01:/root/web01_rsa.pub
 
 # Configuring the Remote Server for SSH Key Authentication
 
 I logged into docker01 and manually set up the user champuser to use SSH key authentication for login. First, I created the user:
 
-sudo useradd -m -s /bin/bash champuser
+    sudo useradd -m -s /bin/bash champuser
 
 Then, I created the .ssh directory and copied the public key into the authorized_keys file:
 
-sudo mkdir -p /home/champuser/.ssh
-sudo cp /root/web01_rsa.pub /home/champuser/.ssh/authorized_keys
+    sudo mkdir -p /home/champuser/.ssh
+    sudo cp /root/web01_rsa.pub /home/champuser/.ssh/authorized_keys
 
 I then set the correct permissions for the .ssh directory and the authorized_keys file:
 
-sudo chmod 700 /home/champuser/.ssh
-sudo chmod 600 /home/champuser/.ssh/authorized_keys
-sudo chown -R champuser:champuser /home/champuser/.ssh
+    sudo chmod 700 /home/champuser/.ssh
+    sudo chmod 600 /home/champuser/.ssh/authorized_keys
+    sudo chown -R champuser:champuser /home/champuser/.ssh
 
 Finally, I tested the SSH login from my local machine to docker01 using the following command:
 
-ssh champuser@docker01
+    ssh champuser@docker01
 
 The passwordless login was successful, and I could securely access the remote server without being prompted for a password.
 
@@ -86,6 +86,6 @@ SSH requires strict permissions on the .ssh directory and the authorized_keys fi
 
 In some cases, firewall settings may block SSH access. I checked and adjusted the firewall settings to ensure that port 22 was open for SSH:
 
-sudo ufw allow ssh
+    sudo ufw allow ssh
 
 This ensured that the firewall allowed incoming SSH connections to the server.
