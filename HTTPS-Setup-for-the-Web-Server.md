@@ -28,6 +28,7 @@ scp /root/websrv.csr root@<CA_SERVER_IP>:/root/ca/         **In practicing case 
 openssl x509 -req -in /root/ca/websrv.csr -CA /root/ca/cacert.pem -CAkey /root/ca/private/cakey.pem -CAcreateserial -out /root/ca/websrv.crt -days 365 -sha256
 
 scp /root/ca/websrv.crt root@<WEB_SERVER_IP>:/root/       **In practicing case it would be the rocky VM as the Web Server** 
+
 dnf install -y mod_ssl 
 
 mv /root/websrv.crt /etc/pki/tls/certs/ 
