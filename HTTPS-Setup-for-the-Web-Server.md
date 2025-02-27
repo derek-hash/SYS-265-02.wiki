@@ -32,21 +32,13 @@ openssl x509 -req -in /root/ca/websrv.csr -CA /root/ca/cacert.pem -CAkey /root/c
 scp /root/ca/websrv.crt root@<WEB_SERVER_IP>:/root/       **In practicing case it would be the rocky VM as the Web Server**
 
 dnf install -y mod_ssl
-
 mv /root/websrv.crt /etc/pki/tls/certs/
-
 mv /root/websrv.key /etc/pki/tls/private/
-
 systemctl enable --now httpd
-
 firewall-cmd --permanent --add-service=https
-
 firewall-cmd --reload
-
 cat /root/ca/cacert.pem
-
 cat /etc/pki/tls/private/websrv.key
-
 cat /etc/pki/tls/certs/websrv.crt
 
 https://<WEB_SERVER_IP>
