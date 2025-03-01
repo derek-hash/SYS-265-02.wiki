@@ -33,6 +33,12 @@ ansible_ssh_pass=your_deployer_password
 ansible_shell_type=powershell
 
 ***
+Add-WindowsCapability -Online -Name OpenSSH.Server~~~~0.0.1.0
+
+Start-Service sshd
+
+Set-Service -Name sshd -StartupType 'Automatic'
+***
 
 #Now you have to edit the win_ping file.
 
