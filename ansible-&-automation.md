@@ -14,18 +14,30 @@ Verify the installation:
 
 ansible --version
 
+***
+
 nano inventory.txt
+
 **add the following to the inventory file**
+
 [windows]
 mgmt01
 
 [windows:vars]
 ansible_connection=ssh
+
 ansible_user=deployer
+
 ansible_ssh_pass=your_deployer_password
+
 ansible_shell_type=powershell
 
+***
+
+#Now you have to edit the win_ping file.
+
 nano win_ping.yml
+
 ---
 - hosts: windows
   gather_facts: no
@@ -35,3 +47,5 @@ nano win_ping.yml
 
 ansible-playbook win_ping.yml
 
+
+***
